@@ -11,7 +11,7 @@ from mcp_neo4j_knowledge_graph.mcp.tools import delete_entities
 from mcp_neo4j_knowledge_graph.mcp.tools import introspect_schema
 from mcp_neo4j_knowledge_graph.mcp.tools import search_entities
 from mcp_neo4j_knowledge_graph.mcp.tools import update_entities
-from mcp_neo4j_knowledge_graph.neo4j_driver import create_neo4j_driver
+from mcp_neo4j_knowledge_graph.neo4j.driver import create_neo4j_driver
 
 # Load environment variables
 load_dotenv()
