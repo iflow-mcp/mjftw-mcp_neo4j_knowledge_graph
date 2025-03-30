@@ -2,7 +2,7 @@ from typing import Any, Dict, List, Optional
 from neo4j import AsyncDriver
 from mcp.server.fastmcp import FastMCP
 
-from ...neo4j.operations.search_entities import search_entities as search_entities_impl, SearchEntityRequest, Entity, SearchEntitiesResult
+from mcp_neo4j_knowledge_graph.neo4j.operations.search_entities import search_entities as search_entities_impl, SearchEntityRequest, Entity, SearchEntitiesResult
 
 
 async def register_tools(server: FastMCP, driver: AsyncDriver) -> None:

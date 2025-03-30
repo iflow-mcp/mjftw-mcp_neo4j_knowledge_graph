@@ -3,7 +3,7 @@ from typing import Dict, List
 from neo4j import AsyncDriver
 from mcp.server.fastmcp import FastMCP
 
-from ...neo4j.operations.delete_entities import delete_entities as delete_entities_impl, DeleteEntityRequest
+from mcp_neo4j_knowledge_graph.neo4j.operations.delete_entities import delete_entities as delete_entities_impl, DeleteEntityRequest
 
 
 async def register_tools(server: FastMCP, driver: AsyncDriver) -> None:

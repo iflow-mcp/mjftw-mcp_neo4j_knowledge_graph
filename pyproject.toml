@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A Memory Control Protocol server implementation using Neo4j as the backend storage for knowledge graph management"
 authors = ["Merlin Webster mjftwebster@gmail.com"]
 readme = "README.md"
-packages = [{include = "src"}]
+packages = [{include = "mcp_neo4j_knowledge_graph"}]
 
 [tool.poetry.dependencies]
 python = ">=3.12,<3.14"
@@ -13,8 +13,8 @@ fastapi = "^0.109.2"
 uvicorn = "^0.27.1"
 pydantic = "^2.6.1"
 python-dotenv = "^1.0.1"
-mcp = "^1.4.1"
 fastmcp = "^0.4.1"
+mcp = "1.6.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.0.0"

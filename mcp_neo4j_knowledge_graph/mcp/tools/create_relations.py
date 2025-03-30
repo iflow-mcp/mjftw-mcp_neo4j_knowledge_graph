@@ -1,10 +1,9 @@
-from dataclasses import dataclass
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 from neo4j import AsyncDriver
 from mcp.server.fastmcp import FastMCP
 
-from ...neo4j.operations.create_relations import create_relations as create_relations_impl, CreateRelationRequest, CreateRelationsResult, Relation
+from mcp_neo4j_knowledge_graph.neo4j.operations.create_relations import create_relations as create_relations_impl, CreateRelationRequest, CreateRelationsResult, Relation
 
 
 async def register_tools(server: FastMCP, driver: AsyncDriver) -> None:

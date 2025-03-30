@@ -1,12 +1,12 @@
 import uuid
-from typing import AsyncGenerator, Dict, List
+from typing import Dict, List
 
 import pytest
 from neo4j import AsyncDriver
 
-from src.neo4j.operations.create_entities import create_entities, CreateEntityRequest
-from src.neo4j.operations.create_relations import create_relations, CreateRelationRequest
-from src.neo4j.operations.search_entities import search_entities, SearchEntityRequest
+from mcp_neo4j_knowledge_graph.neo4j.operations.create_entities import create_entities, CreateEntityRequest
+from mcp_neo4j_knowledge_graph.neo4j.operations.create_relations import create_relations, CreateRelationRequest
+from mcp_neo4j_knowledge_graph.neo4j.operations.search_entities import search_entities, SearchEntityRequest
 
 
 async def create_test_dataset(driver: AsyncDriver, test_id: str) -> Dict[str, List[Dict]]:

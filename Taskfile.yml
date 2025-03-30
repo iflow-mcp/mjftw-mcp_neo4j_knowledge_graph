@@ -17,7 +17,7 @@ tasks:
     desc: Run the MCP stdio server
     deps: [docker]
     cmds:
-      - poetry run python src/server.py
+      - poetry run python mcp_neo4j_knowledge_graph/mcp/server.py
 
   test:
     desc: Run all tests (pytest, integration tests, and individual test scripts)
@@ -30,21 +30,21 @@ tasks:
 
   test-config:
     desc: Test the MCP configuration file
-    deps: [docker]
+    deps: [docker, build]
     cmds:
-      - poetry run python src/test_mcp_config.py
+      - poetry run python mcp_neo4j_knowledge_graph/test_mcp_config.py
 
   test-client:
     desc: Run the MCP client test
-    deps: [docker]
+    deps: [docker, build]
     cmds:
-      - poetry run python src/test_mcp_client.py
+      - poetry run python mcp_neo4j_knowledge_graph/test_mcp_client.py
 
   test-db:
     desc: Test the Neo4j database connection
     deps: [docker]
     cmds:
-      - poetry run python src/test_neo4j_connection.py
+      - poetry run python mcp_neo4j_knowledge_graph/test_neo4j_connection.py
 
   test-integration:
     desc: Run integration tests
@@ -91,7 +91,7 @@ tasks:
     desc: Build standalone executable using PyInstaller
     cmds:
       - mkdir -p dist
-      - poetry run pyinstaller --onefile --name neo4j_mcp_server --add-data ".env:." src/server.py
+      - poetry run pyinstaller --onefile --name neo4j_mcp_server --add-data ".env:." mcp_neo4j_knowledge_graph/mcp/server.py
     generates:
       - dist/neo4j_mcp_server
 

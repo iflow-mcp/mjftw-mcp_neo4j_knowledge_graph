@@ -1,12 +1,12 @@
 import uuid
-from typing import AsyncGenerator, Dict, List
+from typing import Dict, List
 
 import pytest
 from neo4j import AsyncDriver
 
-from src.neo4j.operations.create_entities import create_entities, CreateEntityRequest
-from src.neo4j.operations.create_relations import create_relations, CreateRelationRequest
-from src.neo4j.operations.delete_entities import (
+from mcp_neo4j_knowledge_graph.neo4j.operations.create_entities import create_entities, CreateEntityRequest
+from mcp_neo4j_knowledge_graph.neo4j.operations.create_relations import create_relations, CreateRelationRequest
+from mcp_neo4j_knowledge_graph.neo4j.operations.delete_entities import (
     delete_entities,
     DeleteEntityRequest
 )

@@ -102,7 +102,7 @@ docker-compose up -d
 
 Start the server with:
 ```bash
-poetry run python src/server.py
+poetry run python mcp_neo4j_knowledge_graph/mcp/server.py
 ```
 
 The server will start in stdio mode, ready to accept MCP protocol messages.
@@ -312,7 +312,7 @@ Example input:
 
 The project includes several test scripts for different aspects of the system:
 
-1. `src/test_mcp_client.py` - Tests the MCP client functionality
+1. `mcp_neo4j_knowledge_graph/test_mcp_client.py` - Tests the MCP client functionality
    - Verifies server startup
    - Tests tool listing
    - Tests schema introspection
@@ -321,7 +321,7 @@ The project includes several test scripts for different aspects of the system:
    task test-client  # Run just the client test
    ```
 
-2. `src/test_mcp_config.py` - Tests the MCP configuration
+2. `mcp_neo4j_knowledge_graph/test_mcp_config.py` - Tests the MCP configuration
    - Validates configuration file loading
    - Tests server connection using the official MCP SDK
    - Verifies all required tools are available
@@ -329,7 +329,7 @@ The project includes several test scripts for different aspects of the system:
    task test-config  # Run just the config test
    ```
 
-3. `src/test_neo4j_connection.py` - Tests the Neo4j database connection
+3. `mcp_neo4j_knowledge_graph/test_neo4j_connection.py` - Tests the Neo4j database connection
    - Verifies database connectivity
    - Tests basic query functionality
    - Checks environment configuration

@@ -1,10 +1,12 @@
+"""Test MCP server configuration."""
 import asyncio
 import json
+import os
 from pathlib import Path
 from typing import Dict
 
 import pytest
-from mcp import ClientSession
+from mcp.client.session import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
 

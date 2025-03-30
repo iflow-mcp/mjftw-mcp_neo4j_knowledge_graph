@@ -3,7 +3,7 @@ from typing import Dict
 from neo4j import AsyncDriver
 from mcp.server.fastmcp import FastMCP
 
-from ...neo4j.operations.introspect_schema import introspect_schema as introspect_schema_impl
+from mcp_neo4j_knowledge_graph.neo4j.operations.introspect_schema import introspect_schema as introspect_schema_impl
 
 
 async def register_tools(server: FastMCP, driver: AsyncDriver) -> None:

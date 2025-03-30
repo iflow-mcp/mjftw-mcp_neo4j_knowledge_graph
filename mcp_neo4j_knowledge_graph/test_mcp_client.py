@@ -1,11 +1,12 @@
 import asyncio
 import subprocess
 import sys
+from pathlib import Path
 from dataclasses import dataclass
 from typing import Dict, Optional
 
-from mcp import ClientSession
-from mcp.client.stdio import stdio_client
+from mcp.client.session import ClientSession
+from mcp.client.stdio import StdioServerParameters, stdio_client
 
 
 @dataclass
@@ -23,22 +24,24 @@ async def main():
     print("Starting MCP server process...")
     errors = []
 
+    server_path = str(Path(__file__).parent.parent / "dist" / "neo4j_mcp_server")
+    print(f"Using server at: {server_path}")
+
     # Start the server process
     process = subprocess.Popen(
-        ["python", "src/server.py"],
+        [server_path],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
 
-    # Create server process wrapper
-    server = ServerProcess(
-        process=process,
-        command="python",
-        args=["src/server.py"],
+    # Create server parameters using the SDK's class
+    server = StdioServerParameters(
+        command=server_path,
+        args=[],
         env=None,  # Use default environment
         encoding="utf-8",
-        encoding_error_handler="strict",
+        encoding_error_handler="strict"
     )
 
     # Connect to the stdio server
