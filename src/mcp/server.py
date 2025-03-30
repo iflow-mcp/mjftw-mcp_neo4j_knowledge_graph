@@ -1,19 +1,16 @@
-import asyncio
-import os
+
 from contextlib import asynccontextmanager
-from typing import Any, AsyncIterator, Dict, List
 
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
-from neo4j import AsyncGraphDatabase
 
 # Import tool registration functions
-from tools.create_entities import register as register_create_entities
-from tools.create_relations import register as register_create_relations
-from tools.delete_entities import register as register_delete_entities
-from tools.introspect_schema import register as register_introspect_schema
-from tools.search_entities import register as register_search_entities
-from tools.update_entities import register as register_update_entities
+from mcp.tools import create_entities
+from mcp.tools import create_relations
+from mcp.tools import delete_entities
+from mcp.tools import introspect_schema
+from mcp.tools import search_entities
+from mcp.tools import update_entities
 from neo4j_driver import create_neo4j_driver
 
 # Load environment variables
@@ -30,12 +27,12 @@ async def lifespan(mcp: FastMCP):
         await driver.verify_connectivity()
         
         # Register all tools
-        await register_create_entities(mcp, driver)
-        await register_create_relations(mcp, driver)
-        await register_delete_entities(mcp, driver)
-        await register_introspect_schema(mcp, driver)
-        await register_search_entities(mcp, driver)
-        await register_update_entities(mcp, driver)
+        await create_entities.register_tools(mcp, driver)
+        await create_relations.register_tools(mcp, driver)
+        await delete_entities.register_tools(mcp, driver)
+        await introspect_schema.register_tools(mcp, driver)
+        await search_entities.register_tools(mcp, driver)
+        await update_entities.register_tools(mcp, driver)
         
         # Initialize state dictionary
         mcp.state = {"driver": driver}

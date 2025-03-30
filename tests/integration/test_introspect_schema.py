@@ -4,10 +4,10 @@ from typing import AsyncGenerator, Dict, List
 import pytest
 from neo4j import AsyncDriver
 
-from src.tools.create_entities import create_entities_impl, CreateEntityRequest
-from src.tools.create_relations import create_relations_impl, CreateRelationRequest
-from src.tools.introspect_schema import (
-    introspect_schema_impl,
+from src.neo4j.operations.create_entities import create_entities, CreateEntityRequest
+from src.neo4j.operations.create_relations import create_relations, CreateRelationRequest
+from src.neo4j.operations.introspect_schema import (
+    introspect_schema,
     SchemaIntrospectionResult
 )
 
@@ -16,7 +16,7 @@ from src.tools.introspect_schema import (
 async def test_introspect_empty_database(driver: AsyncDriver):
     """Test introspecting schema of an empty database"""
     # Act
-    result = await introspect_schema_impl(driver)
+    result = await introspect_schema(driver)
     
     # Assert
     assert isinstance(result, SchemaIntrospectionResult)
@@ -56,7 +56,7 @@ async def create_test_data(driver: AsyncDriver) -> Dict[str, List[Dict]]:
         )
     ]
     
-    entity_result = await create_entities_impl(driver, entities)
+    entity_result = await create_entities(driver, entities)
     created_entities = entity_result.result
     
     # Create relations between entities
@@ -73,7 +73,7 @@ async def create_test_data(driver: AsyncDriver) -> Dict[str, List[Dict]]:
         )
     ]
     
-    relation_result = await create_relations_impl(driver, relations)
+    relation_result = await create_relations(driver, relations)
     
     return {
         "entities": [e.__dict__ for e in created_entities],
@@ -85,7 +85,7 @@ async def create_test_data(driver: AsyncDriver) -> Dict[str, List[Dict]]:
 async def test_introspect_empty_database(driver: AsyncDriver):
     """Test introspecting schema of an empty database"""
     # Act
-    result = await introspect_schema_impl(driver)
+    result = await introspect_schema(driver)
     
     # Assert
     assert isinstance(result, SchemaIntrospectionResult)
@@ -102,7 +102,7 @@ async def test_introspect_with_data(driver: AsyncDriver):
     await create_test_data(driver)
     
     # Act
-    result = await introspect_schema_impl(driver)
+    result = await introspect_schema(driver)
     
     # Assert
     assert isinstance(result, SchemaIntrospectionResult)
@@ -139,10 +139,10 @@ async def test_introspect_property_types(driver: AsyncDriver):
             "id": f"test_{uuid.uuid4()}"
         }
     )
-    await create_entities_impl(driver, [entity])
+    await create_entities(driver, [entity])
     
     # Act
-    result = await introspect_schema_impl(driver)
+    result = await introspect_schema(driver)
     
     # Assert
     assert isinstance(result, SchemaIntrospectionResult)
@@ -169,7 +169,7 @@ async def test_introspect_relationship_properties(driver: AsyncDriver):
             }
         ) for _ in range(2)
     ]
-    result = await create_entities_impl(driver, entities)
+    result = await create_entities(driver, entities)
     created_entities = result.result
     
     # Create a relationship with properties using Cypher
@@ -188,7 +188,7 @@ async def test_introspect_relationship_properties(driver: AsyncDriver):
         })
     
     # Act
-    result = await introspect_schema_impl(driver)
+    result = await introspect_schema(driver)
     
     # Assert
     assert isinstance(result, SchemaIntrospectionResult)

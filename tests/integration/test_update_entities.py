@@ -4,9 +4,9 @@ from typing import AsyncGenerator, Dict, List
 import pytest
 from neo4j import AsyncDriver
 
-from src.tools.create_entities import create_entities_impl, CreateEntityRequest
-from src.tools.update_entities import (
-    update_entities_impl,
+from src.neo4j.operations.create_entities import create_entities, CreateEntityRequest
+from src.neo4j.operations.update_entities import (
+    update_entities,
     UpdateEntityRequest
 )
 
@@ -22,7 +22,7 @@ async def create_test_entity(driver: AsyncDriver, test_id: str) -> Dict:
         }
     )
     
-    result = await create_entities_impl(driver, [entity])
+    result = await create_entities(driver, [entity])
     return result.result[0].__dict__
 
 
@@ -41,7 +41,7 @@ async def test_should_update_entity_properties(driver: AsyncDriver):
             "description": "New property"  # Add new
         }
     )
-    result = await update_entities_impl(driver, [update])
+    result = await update_entities(driver, [update])
     
     # Assert
     assert result.success
@@ -64,7 +64,7 @@ async def test_should_remove_entity_properties(driver: AsyncDriver):
         id=entity["id"],
         remove_properties=["count", "tags"]
     )
-    result = await update_entities_impl(driver, [update])
+    result = await update_entities(driver, [update])
     
     # Assert
     assert result.success
@@ -87,7 +87,7 @@ async def test_should_add_entity_labels(driver: AsyncDriver):
         id=entity["id"],
         add_labels=["NewLabel", "AnotherLabel"]
     )
-    result = await update_entities_impl(driver, [update])
+    result = await update_entities(driver, [update])
     
     # Assert
     assert result.success
@@ -106,7 +106,7 @@ async def test_should_remove_entity_labels(driver: AsyncDriver):
     entity = await create_test_entity(driver, test_id)
     
     # First add some labels to remove
-    await update_entities_impl(
+    await update_entities(
         driver,
         [UpdateEntityRequest(id=entity["id"], add_labels=["ToRemove1", "ToRemove2", "ToKeep"])]
     )
@@ -116,7 +116,7 @@ async def test_should_remove_entity_labels(driver: AsyncDriver):
         id=entity["id"],
         remove_labels=["ToRemove1", "ToRemove2"]
     )
-    result = await update_entities_impl(driver, [update])
+    result = await update_entities(driver, [update])
     
     # Assert
     assert result.success
@@ -147,7 +147,7 @@ async def test_should_handle_batch_updates(driver: AsyncDriver):
             properties={"status": "updated"}
         )
     ]
-    result = await update_entities_impl(driver, updates)
+    result = await update_entities(driver, updates)
     
     # Assert
     assert result.success
@@ -163,7 +163,7 @@ async def test_should_handle_nonexistent_entity(driver: AsyncDriver):
         id="nonexistent",
         properties={"test": "value"}
     )
-    result = await update_entities_impl(driver, [update])
+    result = await update_entities(driver, [update])
     
     # Assert
     assert not result.success
@@ -187,7 +187,7 @@ async def test_should_handle_combined_updates(driver: AsyncDriver):
         add_labels=["Active"],
         remove_labels=["TestEntity"]
     )
-    result = await update_entities_impl(driver, [update])
+    result = await update_entities(driver, [update])
     
     # Assert
     assert result.success

@@ -4,8 +4,8 @@ from typing import AsyncGenerator
 import pytest
 from neo4j import AsyncDriver
 
-from src.tools.create_entities import (
-    create_entities_impl,
+from src.neo4j.operations.create_entities import (
+    create_entities,
     CreateEntityRequest,
     Entity,
     CreateEntitiesResult
@@ -30,7 +30,7 @@ async def test_should_create_single_entity(driver: AsyncDriver):
     entity = create_test_entity()
 
     # Act
-    result = await create_entities_impl(driver, [entity])
+    result = await create_entities(driver, [entity])
 
     # Assert
     assert isinstance(result, CreateEntitiesResult)
@@ -53,7 +53,7 @@ async def test_should_create_multiple_entities(driver: AsyncDriver):
     ]
 
     # Act
-    result = await create_entities_impl(driver, entities)
+    result = await create_entities(driver, entities)
 
     # Assert
     assert isinstance(result, CreateEntitiesResult)
@@ -75,7 +75,7 @@ async def test_should_create_entity_with_custom_type(driver: AsyncDriver):
     entity.type = "CustomType"
     
     # Act
-    result = await create_entities_impl(driver, [entity])
+    result = await create_entities(driver, [entity])
     
     # Assert
     assert isinstance(result, CreateEntitiesResult)
@@ -92,8 +92,8 @@ async def test_should_handle_duplicate_entity_creation(driver: AsyncDriver):
     entity = create_test_entity()
     
     # Act - Create the same entity twice
-    result1 = await create_entities_impl(driver, [entity])
-    result2 = await create_entities_impl(driver, [entity])
+    result1 = await create_entities(driver, [entity])
+    result2 = await create_entities(driver, [entity])
     
     # Assert - Both operations should succeed and return the same data
     assert isinstance(result1, CreateEntitiesResult)
@@ -119,7 +119,7 @@ async def test_should_persist_entity_in_database(driver: AsyncDriver):
     entity = create_test_entity()
     
     # Act
-    result = await create_entities_impl(driver, [entity])
+    result = await create_entities(driver, [entity])
     created_node = result.result[0]
     
     # Assert - Verify we can retrieve the entity
@@ -152,7 +152,7 @@ async def test_should_handle_empty_properties(driver: AsyncDriver):
     )
     
     # Act
-    result = await create_entities_impl(driver, [entity])
+    result = await create_entities(driver, [entity])
     
     # Assert
     assert isinstance(result, CreateEntitiesResult)

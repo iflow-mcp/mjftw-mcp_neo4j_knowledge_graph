@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 from neo4j import AsyncDriver
 from mcp.server.fastmcp import FastMCP
@@ -28,7 +28,7 @@ class SchemaIntrospectionResult:
     relationship_properties: Dict[str, List[str]]
 
 
-async def introspect_schema_impl(driver: AsyncDriver) -> SchemaIntrospectionResult:
+async def introspect_schema(driver: AsyncDriver) -> SchemaIntrospectionResult:
     """Introspect the Neo4j database schema to get information about node labels and relationship types
     
     Args:

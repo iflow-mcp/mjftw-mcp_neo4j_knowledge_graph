@@ -4,9 +4,9 @@ from typing import AsyncGenerator, Dict, List
 import pytest
 from neo4j import AsyncDriver
 
-from src.tools.create_entities import create_entities_impl, CreateEntityRequest
-from src.tools.create_relations import create_relations_impl, CreateRelationRequest
-from src.tools.search_entities import search_entities_impl, SearchEntityRequest
+from src.neo4j.operations.create_entities import create_entities, CreateEntityRequest
+from src.neo4j.operations.create_relations import create_relations, CreateRelationRequest
+from src.neo4j.operations.search_entities import search_entities, SearchEntityRequest
 
 
 async def create_test_dataset(driver: AsyncDriver, test_id: str) -> Dict[str, List[Dict]]:
@@ -50,7 +50,7 @@ async def create_test_dataset(driver: AsyncDriver, test_id: str) -> Dict[str, Li
         )
     ]
     
-    entity_result = await create_entities_impl(driver, entities)
+    entity_result = await create_entities(driver, entities)
     created_entities = entity_result.result
     
     # Create relationships
@@ -72,7 +72,7 @@ async def create_test_dataset(driver: AsyncDriver, test_id: str) -> Dict[str, Li
         )
     ]
     
-    relation_result = await create_relations_impl(driver, relations)
+    relation_result = await create_relations(driver, relations)
     created_relations = relation_result.result
     
     return {
@@ -89,7 +89,7 @@ async def test_should_find_entity_by_exact_name_match(driver: AsyncDriver):
     await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=f"John Smith_{test_id}",
@@ -110,7 +110,7 @@ async def test_should_find_multiple_entities_with_fuzzy_name_match(driver: Async
     await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=f"Smith_{test_id}",
@@ -131,7 +131,7 @@ async def test_should_filter_entities_by_type(driver: AsyncDriver):
     await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=test_id,
@@ -153,7 +153,7 @@ async def test_should_find_entity_by_property_value(driver: AsyncDriver):
     await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=f"john_{test_id}@example.com",
@@ -174,7 +174,7 @@ async def test_should_include_relationships_when_requested(driver: AsyncDriver):
     await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=f"John Smith_{test_id}",
@@ -199,7 +199,7 @@ async def test_should_return_empty_results_for_nonexistent_entity(driver: AsyncD
     await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=f"NonexistentPerson_{test_id}"
@@ -218,7 +218,7 @@ async def test_should_match_case_insensitively(driver: AsyncDriver):
     await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=f"john smith_{test_id}",  # lowercase
@@ -239,7 +239,7 @@ async def test_should_find_entity_by_exact_name(driver: AsyncDriver):
     await create_test_dataset(driver, test_id)
 
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=f"Tech Corp_{test_id}",
@@ -262,7 +262,7 @@ async def test_should_find_entity_by_type_and_property(driver: AsyncDriver):
     dataset = await create_test_dataset(driver, test_id)
     
     # Act
-    results = await search_entities_impl(
+    results = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=test_id,
@@ -285,7 +285,7 @@ async def test_should_find_all_entities_of_type_without_search_term(driver: Asyn
     dataset = await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             entity_type="Person",
@@ -309,7 +309,7 @@ async def test_should_find_entities_with_property_without_search_term(driver: As
     dataset = await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             properties=["email"],
@@ -333,7 +333,7 @@ async def test_should_find_entities_by_type_and_property_without_search_term(dri
     dataset = await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             entity_type="Company",
@@ -358,7 +358,7 @@ async def test_should_return_all_entities_without_filters(driver: AsyncDriver):
     dataset = await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest()
     )
@@ -384,7 +384,7 @@ async def test_should_combine_type_and_property_filters(driver: AsyncDriver):
     dataset = await create_test_dataset(driver, test_id)
     
     # Act
-    result = await search_entities_impl(
+    result = await search_entities(
         driver,
         SearchEntityRequest(
             search_term=test_id,

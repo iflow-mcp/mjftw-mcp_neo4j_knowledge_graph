@@ -4,10 +4,10 @@ from typing import AsyncGenerator, Dict, List
 import pytest
 from neo4j import AsyncDriver
 
-from src.tools.create_entities import create_entities_impl, CreateEntityRequest
-from src.tools.create_relations import create_relations_impl, CreateRelationRequest
-from src.tools.delete_entities import (
-    delete_entities_impl,
+from src.neo4j.operations.create_entities import create_entities, CreateEntityRequest
+from src.neo4j.operations.create_relations import create_relations, CreateRelationRequest
+from src.neo4j.operations.delete_entities import (
+    delete_entities,
     DeleteEntityRequest
 )
 
@@ -59,7 +59,7 @@ async def create_test_dataset(driver: AsyncDriver, test_id: str) -> Dict[str, Li
         )
     ]
     
-    entity_result = await create_entities_impl(driver, entities)
+    entity_result = await create_entities(driver, entities)
     created_entities = entity_result.result
     
     # Create relationships
@@ -81,7 +81,7 @@ async def create_test_dataset(driver: AsyncDriver, test_id: str) -> Dict[str, Li
         )
     ]
     
-    relation_result = await create_relations_impl(driver, relations)
+    relation_result = await create_relations(driver, relations)
     
     return {
         "entities": [e.__dict__ for e in created_entities],
@@ -100,11 +100,11 @@ async def test_should_delete_entity_without_relationships(driver: AsyncDriver):
             "name": f"Test_{test_id}"
         }
     )
-    result = await create_entities_impl(driver, [entity])
+    result = await create_entities(driver, [entity])
     entity_id = result.result[0].id
     
     # Act
-    delete_result = await delete_entities_impl(
+    delete_result = await delete_entities(
         driver,
         [DeleteEntityRequest(id=entity_id)]
     )
@@ -124,7 +124,7 @@ async def test_should_prevent_deletion_with_relationships(driver: AsyncDriver):
     entity_id = data["entities"][0]["id"]  # John Smith has relationships
     
     # Act
-    delete_result = await delete_entities_impl(
+    delete_result = await delete_entities(
         driver,
         [DeleteEntityRequest(id=entity_id)]
     )
@@ -144,7 +144,7 @@ async def test_should_cascade_delete_relationships(driver: AsyncDriver):
     entity_id = data["entities"][0]["id"]  # John Smith has relationships
     
     # Act
-    delete_result = await delete_entities_impl(
+    delete_result = await delete_entities(
         driver,
         [DeleteEntityRequest(id=entity_id, cascade=True)]
     )
@@ -165,7 +165,7 @@ async def test_should_preview_deletion_impact(driver: AsyncDriver):
     entity_id = data["entities"][0]["id"]  # John Smith has relationships
     
     # Act
-    delete_result = await delete_entities_impl(
+    delete_result = await delete_entities(
         driver,
         [DeleteEntityRequest(id=entity_id, cascade=True)],
         dry_run=True
@@ -188,7 +188,7 @@ async def test_should_handle_multiple_entity_deletion(driver: AsyncDriver):
     entity_ids = [data["entities"][0]["id"], data["entities"][1]["id"]]  # John and Jane
     
     # Act
-    delete_result = await delete_entities_impl(
+    delete_result = await delete_entities(
         driver,
         [DeleteEntityRequest(id=id, cascade=True) for id in entity_ids]
     )
@@ -204,7 +204,7 @@ async def test_should_handle_multiple_entity_deletion(driver: AsyncDriver):
 async def test_should_handle_nonexistent_entities(driver: AsyncDriver):
     """When deleting nonexistent entities, should handle gracefully"""
     # Act
-    delete_result = await delete_entities_impl(
+    delete_result = await delete_entities(
         driver,
         [DeleteEntityRequest(id="nonexistent")]
     )

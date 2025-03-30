@@ -4,9 +4,9 @@ from typing import AsyncGenerator, List, Tuple
 import pytest
 from neo4j import AsyncDriver
 
-from src.tools.create_entities import create_entities_impl, CreateEntityRequest
-from src.tools.create_relations import (
-    create_relations_impl,
+from src.neo4j.operations.create_entities import create_entities, CreateEntityRequest
+from src.neo4j.operations.create_relations import (
+    create_relations,
     CreateRelationRequest,
     Relation,
     CreateRelationsResult
@@ -26,7 +26,7 @@ async def create_test_entities(driver: AsyncDriver, count: int = 2) -> List[str]
             }
         ))
     
-    result = await create_entities_impl(driver, entities)
+    result = await create_entities(driver, entities)
     return [entity.id for entity in result.result]
 
 
@@ -42,7 +42,7 @@ async def test_should_create_single_relation(driver: AsyncDriver):
     )
 
     # Act
-    result = await create_relations_impl(driver, [relation])
+    result = await create_relations(driver, [relation])
 
     # Assert
     assert isinstance(result, CreateRelationsResult)
@@ -73,7 +73,7 @@ async def test_should_create_multiple_relations(driver: AsyncDriver):
     ]
 
     # Act
-    result = await create_relations_impl(driver, relations)
+    result = await create_relations(driver, relations)
 
     # Assert
     assert isinstance(result, CreateRelationsResult)
@@ -99,8 +99,8 @@ async def test_should_handle_duplicate_relation_creation(driver: AsyncDriver):
     )
     
     # Act - Create the same relation twice
-    result1 = await create_relations_impl(driver, [relation])
-    result2 = await create_relations_impl(driver, [relation])
+    result1 = await create_relations(driver, [relation])
+    result2 = await create_relations(driver, [relation])
     
     # Assert - Both operations should succeed
     assert isinstance(result1, CreateRelationsResult)
@@ -131,7 +131,7 @@ async def test_should_persist_relation_in_database(driver: AsyncDriver):
     )
     
     # Act
-    result = await create_relations_impl(driver, [relation])
+    result = await create_relations(driver, [relation])
     created_relation = result.result[0]
     
     # Assert - Verify we can retrieve the relation
@@ -163,7 +163,7 @@ async def test_should_handle_nonexistent_entities(driver: AsyncDriver):
     )
     
     # Act
-    result = await create_relations_impl(driver, [relation])
+    result = await create_relations(driver, [relation])
     
     # Assert
     assert isinstance(result, CreateRelationsResult)
