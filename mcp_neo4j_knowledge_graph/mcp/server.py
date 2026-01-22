@@ -1,4 +1,3 @@
-
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
@@ -25,7 +24,7 @@ async def lifespan(mcp: FastMCP):
     try:
         # Verify connection
         await driver.verify_connectivity()
-        
+
         # Register all tools
         await create_entities.register_tools(mcp, driver)
         await create_relations.register_tools(mcp, driver)
@@ -33,7 +32,7 @@ async def lifespan(mcp: FastMCP):
         await introspect_schema.register_tools(mcp, driver)
         await search_entities.register_tools(mcp, driver)
         await update_entities.register_tools(mcp, driver)
-        
+
         # Initialize state dictionary
         mcp.state = {"driver": driver}
         print("Successfully connected to Neo4j")
@@ -47,7 +46,11 @@ def create_server():
     return FastMCP(lifespan=lifespan)
 
 
-if __name__ == "__main__":
+def main():
     print("Starting Neo4j MCP server with stdio transport")
     server = create_server()
     server.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()
